@@ -1,0 +1,46 @@
+# Dependencies / build
+node_modules/
+dist/
+dist-ssr/
+.output/
+.nitro/
+.tanstack/
+.vinxi/
+.wrangler/
+
+# Secrets and local env (never commit)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.p12
+credentials*.json
+.cf-account.json
+
+# OS / editor
+.DS_Store
+*.local
+.vscode/*
+!.vscode/extensions.json
+
+# Logs / caches
+*.log
+.turbo/
+todos.json
+__unconfig*
+
+# Local UI verification artifacts, secrets, and database state
+noshly-app/.ui-screenshots/
+noshly-app/.dev.vars
+noshly-app/.wrangler/
+noshly-app/dist/
+
+# Original assignment specification and mathematical reference (local only)
+/PROJECT_SPEC.md
+/docs/catering-experiment-lab.md
+/docs/catering-experiment-lab-math.md
+/docs/catering-experiment-v1.json
+/docs/catering-experiment-v1.example.json

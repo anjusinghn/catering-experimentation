@@ -1,0 +1,63 @@
+{
+  "name": "noshly-app",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite dev --port 3000",
+    "build": "vite build",
+    "preview": "npm run build && vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "db:migrate:local": "wrangler d1 migrations apply noshly-experiment --local --persist-to .wrangler/state",
+    "experiment:publish:local": "tsx scripts/publish-experiment.mts",
+    "experiment:publish:v2:local": "tsx scripts/publish-experiment.mts --config experiments/catering-menu/v2.json --skip-activate",
+    "experiment:publish:remote": "tsx scripts/publish-experiment.mts --remote --i-understand-remote",
+    "experiment:publish:v2:remote": "tsx scripts/publish-experiment.mts --config experiments/catering-menu/v2.json --remote --i-understand-remote --skip-activate",
+    "experiment:inspect": "tsx scripts/inspect-experiment.mts",
+    "experiment:reset:local": "tsx scripts/reset-local-experiment.mts --yes",
+    "experiment:make-identity": "tsx scripts/make-test-identity.mts",
+    "experiment:outcomes": "tsx scripts/inspect-outcomes.mts",
+    "experiment:adjust": "tsx scripts/simulate-adjustment.mts",
+    "experiment:verify-m4": "tsx scripts/verify-m4-flow.mts",
+    "stats:fixtures": "tsx scripts/stats-fixtures.mts",
+    "stats:simulate": "tsx scripts/simulate.mts",
+    "stats:plan": "tsx scripts/plan.mts",
+    "stats:export": "tsx scripts/analyze-export.mts",
+    "stats:bootstrap": "tsx scripts/bootstrap-compare.mts",
+    "demo:load:local": "tsx scripts/load-demo-dataset.mts",
+    "demo:load:remote": "tsx scripts/load-demo-dataset.mts --remote --i-understand-remote --scenario positive",
+    "predeploy:scan": "tsx scripts/predeploy-scan.mts",
+    "release:prepare": "tsx scripts/safe-deploy.mts",
+    "deploy": "tsx scripts/safe-deploy.mts --deploy --i-understand-deploy",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "chart.js": "^4.6.3",
+    "lucide-react": "^1.94.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.26.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "happy-dom": "^18.0.1",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.0",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.176.0"
+  }
+}

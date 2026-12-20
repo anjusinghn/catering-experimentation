@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "experiment_id": "catering-menu",
+  "version": 1,
+  "unit": "visitor",
+  "candidate_rule": "committed_storefront_navigation_v1",
+  "inclusion_rule": "catering_available_before_treatment_v1",
+  "traffic_fraction": 0.2,
+  "allocation": { "A": 0.5, "B": 0.5 },
+  "hash_algorithm": "hmac-sha256",
+  "seed": "catering-menu-v1",
+  "variants": {
+    "A": { "section": "regular-menu" },
+    "B": { "section": "regular-menu-with-catering-toggle" }
+  },
+  "analysis": {
+    "primary_metric": "gross_bookings_usd_per_included_visitor",
+    "outcome_window_days": 14,
+    "alpha": 0.05,
+    "target_power": 0.8,
+    "planning_baseline_usd": 10,
+    "planning_sd_usd": 30,
+    "target_effect_usd": 0.3,
+    "equivalence_margin_usd": 0.1,
+    "sample_target_per_arm": 157000,
+    "stopping_rule": "fixed_sample_with_mature_outcomes"
+  }
+}

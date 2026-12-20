@@ -1,0 +1,37 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "noshly-app",
+	// Free Workers + Static Assets via TanStack Start official entry.
+	"compatibility_date": "2026-12-18",
+	"compatibility_flags": ["nodejs_compat"],
+	"main": "@tanstack/react-start/server-entry",
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	/**
+	 * Provisioned D1 and KV IDs for noshly-experiment / EXPERIMENT_KV.
+	 * Local Miniflare still persists under `.wrangler/state`.
+	 * Do not recreate, rotate, or redeploy these resources without approval.
+	 */
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "noshly-experiment",
+			"database_id": "ee697d4d-0a6b-4f4f-8871-9ff74eb9dabf",
+			"migrations_dir": "migrations"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "EXPERIMENT_KV",
+			"id": "73e12f47bed6494fb5103e0be8b17154"
+		}
+	],
+	"vars": {
+		"PRODUCTION_STOREFRONT_VERSION": "2"
+	}
+	// Secrets (never commit): ASSIGNMENT_HMAC_SECRET, VISITOR_SIGNING_SECRET
+	// Local: copy .dev.vars.example → .dev.vars
+	// Remote: npx wrangler secret put ASSIGNMENT_HMAC_SECRET
+}

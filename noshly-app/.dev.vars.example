@@ -1,0 +1,6 @@
+# Local Worker secrets for Phase 3 experiment engine.
+# Copy to .dev.vars (gitignored). Never commit real secrets.
+# These values are for LOCAL development only.
+
+ASSIGNMENT_HMAC_SECRET=local-dev-assignment-hmac-secret-not-for-production
+VISITOR_SIGNING_SECRET=local-dev-visitor-signing-secret-not-for-production
